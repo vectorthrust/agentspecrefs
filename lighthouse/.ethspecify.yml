@@ -1,0 +1,19 @@
+version: v1.7.0-alpha.11
+style: full
+
+specrefs:
+  search_root: .
+  auto_standardize_names: true
+  auto_add_missing_entries: true
+  require_exceptions_have_fork: true
+  files:
+    - specrefs/constants.yml
+    - specrefs/configs.yml
+    - specrefs/presets.yml
+    - specrefs/functions.yml
+    - specrefs/containers.yml
+    - specrefs/dataclasses.yml
+    - specrefs/types.yml
+
+  exceptions:
+    # Add any exceptions here
