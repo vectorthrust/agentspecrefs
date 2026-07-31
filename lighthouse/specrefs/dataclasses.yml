@@ -73,7 +73,9 @@
     </spec>
 
 - name: FastConfirmationStore#phase0
-  sources: []
+  sources:
+  - file: consensus/fast_confirmation/src/lib.rs
+    search: pub struct FastConfirmationRule
   spec: |
     <spec dataclass="FastConfirmationStore" fork="phase0" hash="e667d4ee">
     class FastConfirmationStore:
@@ -88,8 +90,8 @@
 
 - name: ForkChoiceNode#phase0
   sources:
-  - file: common/eth2/src/types.rs
-    search: pub struct ForkChoiceNode
+  - file: consensus/proto_array/src/proto_array_fork_choice.rs
+    search: pub struct IndexedForkChoiceNode
   spec: |
     <spec dataclass="ForkChoiceNode" fork="phase0" hash="885e8b15">
     @dataclass(eq=True, frozen=True)
@@ -99,8 +101,8 @@
 
 - name: ForkChoiceNode#gloas
   sources:
-  - file: common/eth2/src/types.rs
-    search: pub struct ForkChoiceNode
+  - file: consensus/proto_array/src/proto_array_fork_choice.rs
+    search: pub struct IndexedForkChoiceNode
   spec: |
     <spec dataclass="ForkChoiceNode" fork="gloas" hash="d692047d">
     @dataclass(eq=True, frozen=True)
@@ -362,9 +364,7 @@
     </spec>
 
 - name: PayloadAttributes#heze
-  sources:
-  - file: beacon_node/execution_layer/src/engine_api.rs
-    search: pub struct PayloadAttributes
+  sources: []
   spec: |
     <spec dataclass="PayloadAttributes" fork="heze" hash="b4d4fc2e">
     class PayloadAttributes:
@@ -380,7 +380,15 @@
     </spec>
 
 - name: Seen#phase0
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="phase0" hash="549ba91d">
     class Seen:
@@ -394,7 +402,15 @@
     </spec>
 
 - name: Seen#altair
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="altair" hash="a53e55ae">
     class Seen:
@@ -414,7 +430,15 @@
     </spec>
 
 - name: Seen#capella
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="capella" hash="75af244d">
     class Seen:
@@ -433,7 +457,15 @@
     </spec>
 
 - name: Seen#deneb
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="deneb" hash="a87605be">
     class Seen:
@@ -453,7 +485,15 @@
     </spec>
 
 - name: Seen#electra
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="electra" hash="283bf511">
     class Seen:
@@ -473,7 +513,15 @@
     </spec>
 
 - name: Seen#fulu
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="fulu" hash="9104c2b0">
     class Seen:
@@ -497,7 +545,15 @@
     </spec>
 
 - name: Seen#gloas
-  sources: []
+  sources:
+  - file: beacon_node/beacon_chain/src/observed_block_producers.rs
+    search: pub struct ObservedBlockProducers
+  - file: beacon_node/beacon_chain/src/observed_aggregates.rs
+    search: pub struct ObservedAggregates
+  - file: beacon_node/beacon_chain/src/observed_operations.rs
+    search: pub struct ObservedOperations
+  - file: beacon_node/beacon_chain/src/observed_slashable.rs
+    search: pub struct ObservedSlashable
   spec: |
     <spec dataclass="Seen" fork="gloas" hash="d0d3cc97">
     class Seen:
@@ -517,8 +573,12 @@
 
 - name: Store#phase0
   sources:
+  - file: consensus/fork_choice/src/fork_choice.rs
+    search: pub struct ForkChoice<
   - file: beacon_node/beacon_chain/src/beacon_fork_choice_store.rs
     search: pub struct BeaconForkChoiceStore
+  - file: consensus/proto_array/src/proto_array.rs
+    search: pub struct ProtoArray {
   spec: |
     <spec dataclass="Store" fork="phase0" hash="4b8a2508">
     class Store:
@@ -540,10 +600,12 @@
 
 - name: Store#gloas
   sources:
-  - file: consensus/fork_choice/src/fork_choice_store.rs
-    search: pub trait ForkChoiceStore
+  - file: consensus/fork_choice/src/fork_choice.rs
+    search: pub struct ForkChoice<
   - file: beacon_node/beacon_chain/src/beacon_fork_choice_store.rs
     search: pub struct BeaconForkChoiceStore
+  - file: consensus/proto_array/src/proto_array.rs
+    search: pub struct ProtoArray {
   spec: |
     <spec dataclass="Store" fork="gloas" hash="e6e32c2d">
     class Store:
@@ -574,10 +636,12 @@
 
 - name: Store#heze
   sources:
-  - file: consensus/fork_choice/src/fork_choice_store.rs
-    search: pub trait ForkChoiceStore
+  - file: consensus/fork_choice/src/fork_choice.rs
+    search: pub struct ForkChoice<
   - file: beacon_node/beacon_chain/src/beacon_fork_choice_store.rs
     search: pub struct BeaconForkChoiceStore
+  - file: consensus/proto_array/src/proto_array.rs
+    search: pub struct ProtoArray {
   spec: |
     <spec dataclass="Store" fork="heze" hash="abd72ee1">
     class Store:

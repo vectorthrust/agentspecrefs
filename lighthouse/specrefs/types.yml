@@ -1,5 +1,37 @@
-- name: BLSPubkey#phase0
+- name: AggregationBits#electra
   sources: []
+  spec: |
+    <spec custom_type="AggregationBits" fork="electra" hash="b5ff0fee">
+    AggregationBits = Bitlist[MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT]
+    </spec>
+
+- name: AggregationBits#gloas
+  sources: []
+  spec: |
+    <spec custom_type="AggregationBits" fork="gloas" hash="b3a031ab">
+    AggregationBits = ProgressiveBitlist
+    </spec>
+
+- name: AttestingIndices#electra
+  sources:
+  - file: consensus/types/src/attestation/indexed_attestation.rs
+    search: 'attesting_indices: VariableList<u64, E::MaxValidatorsPerSlot>'
+  spec: |
+    <spec custom_type="AttestingIndices" fork="electra" hash="5df7e7b5">
+    AttestingIndices = List[ValidatorIndex, MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT]
+    </spec>
+
+- name: AttestingIndices#gloas
+  sources: []
+  spec: |
+    <spec custom_type="AttestingIndices" fork="gloas" hash="1494a972">
+    AttestingIndices = ProgressiveList[ValidatorIndex]
+    </spec>
+
+- name: BLSPubkey#phase0
+  sources:
+  - file: crypto/bls/src/lib.rs
+    search: pub type PublicKeyBytes
   spec: |
     <spec custom_type="BLSPubkey" fork="phase0" hash="54c92759">
     BLSPubkey = Bytes48
@@ -8,7 +40,7 @@
 - name: BLSSignature#phase0
   sources:
   - file: crypto/bls/src/lib.rs
-    search: pub type Signature =
+    search: pub type SignatureBytes
   spec: |
     <spec custom_type="BLSSignature" fork="phase0" hash="a4136588">
     BLSSignature = Bytes96
@@ -31,18 +63,34 @@
     </spec>
 
 - name: BlockAccessList#gloas
-  sources:
-  - file: consensus/types/src/execution/execution_payload.rs
-    search: 'block_access_list: VariableList<u8, E::MaxBytesPerTransaction>'
+  sources: []
   spec: |
-    <spec custom_type="BlockAccessList" fork="gloas" hash="82183152">
-    BlockAccessList = ByteList[MAX_BYTES_PER_TRANSACTION]
+    <spec custom_type="BlockAccessList" fork="gloas" hash="350929e4">
+    BlockAccessList = ProgressiveByteList
+    </spec>
+
+- name: BuilderDepositRequests#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type BuilderDepositRequests
+  spec: |
+    <spec custom_type="BuilderDepositRequests" fork="gloas" hash="2791bf22">
+    BuilderDepositRequests = ProgressiveList[BuilderDepositRequest]
+    </spec>
+
+- name: BuilderExitRequests#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type BuilderExitRequests
+  spec: |
+    <spec custom_type="BuilderExitRequests" fork="gloas" hash="51f8ba69">
+    BuilderExitRequests = ProgressiveList[BuilderExitRequest]
     </spec>
 
 - name: BuilderIndex#gloas
   sources:
   - file: consensus/types/src/builder/builder.rs
-    search: pub type BuilderIndex
+    search: type BuilderIndex
   spec: |
     <spec custom_type="BuilderIndex" fork="gloas" hash="1b01f5a2">
     BuilderIndex = uint64
@@ -58,7 +106,9 @@
     </spec>
 
 - name: CellIndex#fulu
-  sources: []
+  sources:
+  - file: crypto/kzg/src/lib.rs
+    search: CellIndex as CellID
   spec: |
     <spec custom_type="CellIndex" fork="fulu" hash="b9217d91">
     CellIndex = uint64
@@ -89,10 +139,28 @@
     CommitteeIndex = uint64
     </spec>
 
+- name: ConsolidationRequests#electra
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type ConsolidationRequests
+  spec: |
+    <spec custom_type="ConsolidationRequests" fork="electra" hash="b793a4dc">
+    ConsolidationRequests = List[ConsolidationRequest, MAX_CONSOLIDATION_REQUESTS_PER_PAYLOAD]
+    </spec>
+
+- name: ConsolidationRequests#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type ConsolidationRequests
+  spec: |
+    <spec custom_type="ConsolidationRequests" fork="gloas" hash="44563d58">
+    ConsolidationRequests = ProgressiveList[ConsolidationRequest]
+    </spec>
+
 - name: CurrentSyncCommitteeBranch#altair
   sources:
   - file: consensus/types/src/light_client/light_client_bootstrap.rs
-    search: current_sync_committee_branch_altair
+    search: FixedVector<Hash256, CurrentSyncCommitteeProofLen>
   spec: |
     <spec custom_type="CurrentSyncCommitteeBranch" fork="altair" hash="f19e3670">
     CurrentSyncCommitteeBranch = Vector[Bytes32, floorlog2(CURRENT_SYNC_COMMITTEE_GINDEX)]
@@ -101,10 +169,17 @@
 - name: CurrentSyncCommitteeBranch#electra
   sources:
   - file: consensus/types/src/light_client/light_client_bootstrap.rs
-    search: current_sync_committee_branch_electra
+    search: FixedVector<Hash256, CurrentSyncCommitteeProofLenElectra>
   spec: |
     <spec custom_type="CurrentSyncCommitteeBranch" fork="electra" hash="f530f78f">
     CurrentSyncCommitteeBranch = Vector[Bytes32, floorlog2(CURRENT_SYNC_COMMITTEE_GINDEX_ELECTRA)]
+    </spec>
+
+- name: CurrentSyncCommitteeBranch#gloas
+  sources: []
+  spec: |
+    <spec custom_type="CurrentSyncCommitteeBranch" fork="gloas" hash="84e2f843">
+    CurrentSyncCommitteeBranch = Vector[Bytes32, floorlog2(CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS)]
     </spec>
 
 - name: CustodyIndex#fulu
@@ -116,10 +191,28 @@
     CustodyIndex = uint64
     </spec>
 
+- name: DepositRequests#electra
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type DepositRequests<
+  spec: |
+    <spec custom_type="DepositRequests" fork="electra" hash="3f9b774d">
+    DepositRequests = List[DepositRequest, MAX_DEPOSIT_REQUESTS_PER_PAYLOAD]
+    </spec>
+
+- name: DepositRequests#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type DepositRequests<
+  spec: |
+    <spec custom_type="DepositRequests" fork="gloas" hash="f4af5063">
+    DepositRequests = ProgressiveList[DepositRequest]
+    </spec>
+
 - name: Domain#phase0
   sources:
-  - file: consensus/types/src/core/mod.rs
-    search: pub type Hash256
+  - file: consensus/types/src/core/chain_spec.rs
+    search: pub enum Domain
   spec: |
     <spec custom_type="Domain" fork="phase0" hash="c7ed8c13">
     Domain = Bytes32
@@ -135,7 +228,7 @@
 - name: Epoch#phase0
   sources:
   - file: consensus/types/src/core/slot_epoch.rs
-    search: pub struct Epoch(
+    search: pub struct Epoch
   spec: |
     <spec custom_type="Epoch" fork="phase0" hash="f4ad4edb">
     Epoch = uint64
@@ -151,7 +244,7 @@
 - name: ExecutionAddress#bellatrix
   sources:
   - file: consensus/types/src/core/mod.rs
-    search: pub type Address
+    search: pub type Address =
   spec: |
     <spec custom_type="ExecutionAddress" fork="bellatrix" hash="c21cdbfb">
     ExecutionAddress = Bytes20
@@ -160,16 +253,14 @@
 - name: ExecutionBranch#capella
   sources:
   - file: consensus/types/src/light_client/light_client_header.rs
-    search: 'pub execution_branch: FixedVector<Hash256, ExecutionPayloadProofLen>'
+    search: FixedVector<Hash256, ExecutionPayloadProofLen>
   spec: |
     <spec custom_type="ExecutionBranch" fork="capella" hash="c07ece0a">
     ExecutionBranch = Vector[Bytes32, floorlog2(EXECUTION_PAYLOAD_GINDEX)]
     </spec>
 
 - name: ExecutionBranch#gloas
-  sources:
-  - file: consensus/types/src/light_client/light_client_header.rs
-    search: 'pub execution_branch: FixedVector<Hash256, ExecutionPayloadProofLen>'
+  sources: []
   spec: |
     <spec custom_type="ExecutionBranch" fork="gloas" hash="55dfec8c">
     ExecutionBranch = Vector[Bytes32, floorlog2(EXECUTION_BLOCK_HASH_GINDEX_GLOAS)]
@@ -191,6 +282,13 @@
   spec: |
     <spec custom_type="FinalityBranch" fork="electra" hash="3ec55c30">
     FinalityBranch = Vector[Bytes32, floorlog2(FINALIZED_ROOT_GINDEX_ELECTRA)]
+    </spec>
+
+- name: FinalityBranch#gloas
+  sources: []
+  spec: |
+    <spec custom_type="FinalityBranch" fork="gloas" hash="9d9b31ea">
+    FinalityBranch = Vector[Bytes32, floorlog2(FINALIZED_ROOT_GINDEX_GLOAS)]
     </spec>
 
 - name: ForkDigest#phase0
@@ -270,6 +368,13 @@
     NextSyncCommitteeBranch = Vector[Bytes32, floorlog2(NEXT_SYNC_COMMITTEE_GINDEX_ELECTRA)]
     </spec>
 
+- name: NextSyncCommitteeBranch#gloas
+  sources: []
+  spec: |
+    <spec custom_type="NextSyncCommitteeBranch" fork="gloas" hash="314644a9">
+    NextSyncCommitteeBranch = Vector[Bytes32, floorlog2(NEXT_SYNC_COMMITTEE_GINDEX_GLOAS)]
+    </spec>
+
 - name: NodeID#phase0
   sources: []
   spec: |
@@ -289,7 +394,7 @@
 - name: PayloadId#bellatrix
   sources:
   - file: beacon_node/execution_layer/src/engine_api.rs
-    search: pub type PayloadId
+    search: type PayloadId
   spec: |
     <spec custom_type="PayloadId" fork="bellatrix" hash="0787a76c">
     PayloadId = Bytes8
@@ -306,8 +411,8 @@
 
 - name: PayloadValidationStatus#bellatrix
   sources:
-  - file: beacon_node/execution_layer/src/engine_api.rs
-    search: pub enum PayloadStatusV1Status
+  - file: beacon_node/execution_layer/src/payload_status.rs
+    search: pub enum PayloadStatus
   spec: |
     <spec custom_type="PayloadValidationStatus" fork="bellatrix" hash="f1a196c7">
     PayloadValidationStatus = uint8
@@ -332,7 +437,7 @@
 - name: Slot#phase0
   sources:
   - file: consensus/types/src/core/slot_epoch.rs
-    search: pub struct Slot(
+    search: pub struct Slot
   spec: |
     <spec custom_type="Slot" fork="phase0" hash="d0056c55">
     Slot = uint64
@@ -341,7 +446,7 @@
 - name: SubnetID#phase0
   sources:
   - file: consensus/types/src/attestation/subnet_id.rs
-    search: pub struct SubnetId(
+    search: pub struct SubnetId
   spec: |
     <spec custom_type="SubnetID" fork="phase0" hash="55bb7b76">
     SubnetID = uint64
@@ -350,10 +455,19 @@
 - name: Transaction#bellatrix
   sources:
   - file: consensus/types/src/execution/execution_payload.rs
-    search: pub type Transaction<
+    search: pub type Transaction
   spec: |
     <spec custom_type="Transaction" fork="bellatrix" hash="816d420e">
     Transaction = ByteList[MAX_BYTES_PER_TRANSACTION]
+    </spec>
+
+- name: Transaction#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_payload.rs
+    search: type Transaction
+  spec: |
+    <spec custom_type="Transaction" fork="gloas" hash="dd671210">
+    Transaction = ProgressiveByteList
     </spec>
 
 - name: ValidatorIndex#phase0
@@ -364,7 +478,9 @@
     </spec>
 
 - name: Version#phase0
-  sources: []
+  sources:
+  - file: consensus/types/src/fork/mod.rs
+    search: pub type ForkVersion
   spec: |
     <spec custom_type="Version" fork="phase0" hash="898da610">
     Version = Bytes4
@@ -384,4 +500,22 @@
   spec: |
     <spec custom_type="WithdrawalIndex" fork="capella" hash="53fe9b45">
     WithdrawalIndex = uint64
+    </spec>
+
+- name: WithdrawalRequests#electra
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type WithdrawalRequests
+  spec: |
+    <spec custom_type="WithdrawalRequests" fork="electra" hash="02a78460">
+    WithdrawalRequests = List[WithdrawalRequest, MAX_WITHDRAWAL_REQUESTS_PER_PAYLOAD]
+    </spec>
+
+- name: WithdrawalRequests#gloas
+  sources:
+  - file: consensus/types/src/execution/execution_requests.rs
+    search: pub type WithdrawalRequests
+  spec: |
+    <spec custom_type="WithdrawalRequests" fork="gloas" hash="a26ff177">
+    WithdrawalRequests = ProgressiveList[WithdrawalRequest]
     </spec>
